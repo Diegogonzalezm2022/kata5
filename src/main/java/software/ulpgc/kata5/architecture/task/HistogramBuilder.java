@@ -1,0 +1,47 @@
+package software.ulpgc.kata5.architecture.task;
+
+import software.ulpgc.kata5.architecture.model.Movie;
+import software.ulpgc.kata5.architecture.modelview.Histogram;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Stream;
+
+public class HistogramBuilder {
+    private final Stream<Movie> movies;
+    private final Map<String, String> labels;
+
+    public static HistogramBuilder with(Stream<Movie> movies) {return new HistogramBuilder(movies, new HashMap<>());}
+
+    private HistogramBuilder(Stream<Movie> movies, Map<String, String> labels) {
+        this.movies = movies;
+        this.labels = labels;
+    }
+
+    public Histogram build(Function<Movie, Integer> binarize) {
+        Histogram histogram = new Histogram(labels);
+        movies.map(binarize).forEach(histogram::put);
+        return histogram;
+    }
+
+    public HistogramBuilder title(String label) {
+        labels.put("title", label);
+        return this;
+    }
+
+    public HistogramBuilder x(String label) {
+        labels.put("x", label);
+        return this;
+    }
+
+    public HistogramBuilder y(String label) {
+        labels.put("y", label);
+        return this;
+    }
+
+    public HistogramBuilder legend(String label) {
+        labels.put("legend", label);
+        return this;
+    }
+}
